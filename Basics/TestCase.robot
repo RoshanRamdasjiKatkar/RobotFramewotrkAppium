@@ -2,11 +2,23 @@
 Library    AppiumLibrary
 
 *** Variables ***
+#With Remote connection
+# ${REMOTE_URL}          http://127.0.0.1:4723
+# ${PLATFORM_NAME}       Android
+# ${AUTOMATION_NAME}     UiAutomator2
+# ${DEVICE_NAME}         Android
+# ${UDID}                192.168.0.103:5555
+
+# ${APP_PACKAGE}         com.legrand.homecontrol
+# ${APP_ACTIVITY}        com.netatmo.legrand.homecontent.MainActivity
+
+#Without wired connections
+
 ${REMOTE_URL}          http://127.0.0.1:4723
 ${PLATFORM_NAME}       Android
 ${AUTOMATION_NAME}     UiAutomator2
 ${DEVICE_NAME}         Android
-${UDID}                192.168.0.103:5555
+${UDID}                ZA2232VDBR
 
 ${APP_PACKAGE}         com.legrand.homecontrol
 ${APP_ACTIVITY}        com.netatmo.legrand.homecontent.MainActivity
