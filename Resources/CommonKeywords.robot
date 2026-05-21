@@ -1,0 +1,24 @@
+*** Settings ***
+Library    AppiumLibrary
+
+*** Variables ***
+${REMOTE_URL}          http://127.0.0.1:4723
+${PLATFORM_NAME}       Android
+${AUTOMATION_NAME}     UiAutomator2
+${DEVICE_NAME}         Android
+${UDID}                ZA2232VDBR
+${APP_PACKAGE}         com.legrand.homecontrol
+${APP_ACTIVITY}        com.netatmo.legrand.homecontent.MainActivity
+
+*** Keywords ***
+Launch Application
+    Open Application    ${REMOTE_URL}
+    ...    platformName=${PLATFORM_NAME}
+    ...    automationName=${AUTOMATION_NAME}
+    ...    deviceName=${DEVICE_NAME}
+    ...    udid=${UDID}
+    ...    appPackage=${APP_PACKAGE}
+    ...    appActivity=${APP_ACTIVITY}
+
+Close the Application
+    Close All Applications

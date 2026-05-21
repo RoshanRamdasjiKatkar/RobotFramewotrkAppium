@@ -7,7 +7,7 @@ ${REMOTE_URL}          http://127.0.0.1:4723
 ${PLATFORM_NAME}       Android
 ${AUTOMATION_NAME}     UiAutomator2
 ${DEVICE_NAME}         Android
-${UDID}                ZA2232VDBR
+${UDID}                10BF9K1RXJ001YH
 ${APP_PACKAGE}         com.legrand.homecontrol
 ${APP_ACTIVITY}        com.netatmo.legrand.homecontent.MainActivity
 
@@ -35,9 +35,9 @@ Open Application In Mobile
     Enter Password    Legrandqa@12
     Click Login Button
     Sleep    20s
-    Handle Popup If Present
-    Select Dropdown
-    Choose Mobile Gateway
+    # Handle Popup If Present
+    # Select Dropdown
+    # Choose Mobile Gateway
     Open Settings
     Scroll And Click Logout
     Sleep    5s
