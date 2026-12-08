@@ -12,8 +12,8 @@ Open Application In Mobile
     Enter Email    legrandthaneqa1+1@gmail.com
     Enter Password    Legrandqa@12
     Click Login Button
-    Sleep    20s
-    # Handle Popup If Present
+    Sleep    15s
+    Handle Popup If Present
     # Select Dropdown
     # Choose Mobile Gateway
     Open Settings
