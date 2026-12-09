@@ -16,3 +16,11 @@ Enter Password
 
 Click Login Button
     Click Element    ${btn_signIn}
+
+    
+Extarct and Comapre the text with actual
+    ${actual_text}=    Get Text    ${wrong_email_password_popup}
+    Log To Console    Actual Popup Text: ${actual_text}
+
+    ${expected_text}=    Set Variable    Wrong email or password
+    Should Be Equal    ${actual_text}    ${expected_text}
