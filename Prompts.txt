@@ -455,3 +455,80 @@ Email notifications
 Week 4
 Multi-device execution
 Nightly regression pipeline
+
+
+
++++++++++++++++++++++++
+1. VM CODE
+  
+gcloud compute instances create jenkins-android-vm \
+    --project=project-a23cf517-4210-4192-bf4 \
+    --zone=asia-south1-a \
+    --machine-type=n2-standard-8 \
+    --enable-nested-virtualization \
+    --network-interface=network-tier=PREMIUM,stack-type=IPV4_ONLY,subnet=default \
+    --maintenance-policy=MIGRATE \
+    --provisioning-model=STANDARD \
+    --service-account=1085580900000-compute@developer.gserviceaccount.com \
+    --scopes=https://www.googleapis.com/auth/devstorage.read_only,https://www.googleapis.com/auth/logging.write,https://www.googleapis.com/auth/monitoring.write,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/trace.append \
+    --tags=http-server,https-server,jenkins-server \
+    --create-disk=auto-delete=yes,boot=yes,device-name=jenkins-android-vm,image=projects/ubuntu-os-cloud/global/images/family/ubuntu-2404-lts-amd64,mode=rw,size=100,type=pd-balanced \
+    --no-shielded-secure-boot \
+    --shielded-vtpm \
+    --shielded-integrity-monitoring \
+    --labels=goog-ec-src=vm_add-gcloud \
+    --reservation-affinity=any
+
+2. 	Java + Jenkins installation
+3. Task 3 — Step 1: Install Android SDK prerequisites
+    sudo apt update && sudo apt install -y curl wget unzip zip git libc6 libstdc++6 lib32z1 libbz2-1.0
+4. Task 3 — Step 2: Download Android Command Line Tools
+ mkdir -p /opt/android-sdk/cmdline-tools && cd /opt/android-sdk/cmdline-tools && wget https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -O commandlinetools.zip
+5. Extarct the tool
+  unzip commandlinetools.zip && mkdir -p latest && mv cmdline-tools/* latest/ && rm -f commandlinetools.zip
+6. Now let's verify the Android SDK folder structure.
+  ls -l /opt/android-sdk/cmdline-tools/latest/bin/
+7. Task 3 — Step 4: Set Android environment variables
+ cat >> /etc/profile.d/android.sh <<'EOF'
+export ANDROID_HOME=/opt/android-sdk
+export ANDROID_SDK_ROOT=/opt/android-sdk
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+EOF
+
+  source /etc/profile.d/android.sh
+echo $ANDROID_HOME
+sdkmanager --version
+
+8. Task 3 — Step 5: Install Android SDK packages
+  sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+
+9. Task 4 — Check Emulator acceleration (KVM)
+ emulator -accel-check
+
+10. Task 5 — Create Android Virtual Device
+avdmanager create avd -n HPlusC_Android_Emulator -k "system-images;android-35;google_apis;x86_64" -d pixel_2
+
+11. Task 5 — Step 2: Verify the virtual device
+avdmanager list avd
+
+12. Task 6 — Give Jenkins access to Android Emulator
+sudo usermod -aG kvm jenkins
+
+
+13. Task 6 — Step 2: Configure Android SDK access for Jenkins
+ sudo chown -R root:jenkins /opt/android-sdk && sudo chmod -R g+rX /opt/android-sdk
+
+14. Task 6 — Step 3: Configure Android SDK for Jenkins
+sudo bash -c 'cat > /etc/profile.d/android.sh <<EOF
+export ANDROID_HOME=/opt/android-sdk
+export ANDROID_SDK_ROOT=/opt/android-sdk
+export PATH=\$PATH:\$ANDROID_HOME/cmdline-tools/latest/bin:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/emulator
+EOF'
+
+Task 6 — Step 4: Verify Android Emulator access as Jenkins
+
+
+15. 
+Task 6 — Step 5: Move AVD to a Jenkins-accessible location
+
+
